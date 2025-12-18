@@ -156,10 +156,6 @@ _master() {
             printf "${COLOR}  создана локальная копия файла${RESET}\n"
 }
 
-alias git_start="echo 'bash_profile /18-11-2025/' > README.md ;
-                 echo '*.DS_Store' > .gitignore ;
-                 git init "
-
 alias git_="git add . && sleep 4 ;
             git commit -m 'new version' && sleep 4 ;
             git push origin main"
