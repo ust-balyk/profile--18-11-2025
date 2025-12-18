@@ -106,12 +106,12 @@ alias sas="sudo apachectl stop"
 alias sar="sudo apachectl restart"
 
 ######
-alias f_sites="clear ; cd  ~/sites && gls -lhF --group-directories-first -lia"
-alias sites="clear && cd ~/Sites && gls -lhF --group-directories-first -lia"
-#alias sites="networksetup -setairportpower en0 on && open -a 'Opera GX.app' http://localhost
- #           osascript -e 'tell application \"Terminal.app\" to activate'
-  #          clear ; wr ; cd ~/Sites && gls -lhF --group-directories-first -lia" 
-#
+#alias sites="clear && cd ~/sites && gls -lhF --group-directories-first -lia"
+alias sites="networksetup -setairportpower en0 on && open -a \"Google Chrome.app\" http://localhost:80 ;
+             sleep 4 ;
+             osascript -e 'tell application \"Terminal.app\" to activate' ;
+             clear ; cd ~/Sites && path_test" 
+
 _sites() {
     if [ ! -e /volumes/usb ] ; then
         printf "\n\e[1;31m  ф л е ш - н а к о п и т е л ь   н е   н а й д е н\e[0m\n"
@@ -131,12 +131,11 @@ sites_() {
 }
 
 ##### перезагрузить активное окно браузера
-alias wr="osascript -e 'tell application \"Opera GX.app\"
+alias wr="osascript -e 'tell application \"Google Chrome.app\"
                             tell the active tab of its first window
                                 reload
                             end tell
                         end tell'"
-
 
 #####
 alias mamp="open -a 'MAMP.app'"
@@ -156,8 +155,8 @@ _master() {
             printf "${COLOR}  создана локальная копия файла${RESET}\n"
 }
 
-alias git_="git add . && sleep 4 ;
-            git commit -m 'new version' && sleep 4 ;
+alias git_="git add . && sleep 3 ;
+            git commit -m 'new version' && sleep 3 ;
             git push origin main"
 
 master_() {
