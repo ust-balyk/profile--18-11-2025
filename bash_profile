@@ -475,8 +475,6 @@ r() {
             printf "\n\e[1;31m  [ yes /\e[0m ${BLINK}${COLOR}NO${RESET}\e[1;31m ] \e[0m\n"
             printf "${PS1}" && read ay_
             case $ay_ in
-              [y]* )
-                printf "\n  требуется полное соответствие строке \"yes\"\n" && sleep 3 && path_test ;;
                yes )
                  rm -fr "$@" && path_test &&
                    { for link_ in "$@" ; do
